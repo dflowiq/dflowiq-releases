@@ -12,7 +12,7 @@ trap 'rm -rf "$temp_directory"' EXIT
 asset_directory="$temp_directory/release-assets"
 release_directory="$asset_directory/$commit_hash"
 mkdir -p "$release_directory/macos-arm64" "$release_directory/windows-arm64" "$release_directory/linux-amd64" "$temp_directory/bin" "$temp_directory/received"
-printf 'macOS installer\n' > "$release_directory/macos-arm64/dflowiq-$commit_hash-$timestamp_macos-macos-arm64.dmg"
+printf 'macOS installer\n' > "$release_directory/macos-arm64/dflowiq-$commit_hash-$timestamp_macos-macos-arm64.pkg"
 printf 'Windows ARM64 installer\n' > "$release_directory/windows-arm64/dflowiq-$commit_hash-$timestamp_windows-windows-arm64.msi"
 printf 'Linux installer\n' > "$release_directory/linux-amd64/dflowiq-$commit_hash-$timestamp_linux-linux-amd64.deb"
 printf 'Release notes\n' > "$temp_directory/notes.md"
@@ -53,7 +53,7 @@ interactive_commit_hash="1234567"
 interactive_release_directory="$asset_directory/$interactive_commit_hash"
 interactive_received_directory="$temp_directory/interactive-received"
 mkdir -p "$interactive_release_directory/macos-arm64"
-printf 'macOS installer\n' > "$interactive_release_directory/macos-arm64/dflowiq-$interactive_commit_hash-$timestamp_macos-macos-arm64.dmg"
+printf 'macOS installer\n' > "$interactive_release_directory/macos-arm64/dflowiq-$interactive_commit_hash-$timestamp_macos-macos-arm64.pkg"
 printf 'Release notes\n' > "$interactive_release_directory/release-notes.md"
 
 printf '%s\n\n\n%s\n' "$interactive_commit_hash" "$asset_directory" | PATH="$temp_directory/bin:$PATH" GH_CAPTURE="$interactive_received_directory" \
